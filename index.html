@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="gu">
 <head>
   <meta charset="UTF-8" />
@@ -20,6 +20,7 @@
       --success: #10b981;
       --danger: #ef4444;
       --warning: #f59e0b;
+      --info: #3b82f6;
       --text: #1f2937;
       --text-light: #6b7280;
       --bg: #f9fafb;
@@ -32,6 +33,8 @@
       --primary: #dc2626;
       --primary-dark: #991b1b;
       --accent: #fbbf24;
+      --success: #34d399;
+      --info: #60a5fa;
       --text: #f9fafb;
       --text-light: #d1d5db;
       --bg: #111827;
@@ -82,6 +85,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      cursor: pointer;
     }
 
     /* Bottom Navigation */
@@ -109,6 +113,7 @@
       border: none;
       background: none;
       border-radius: 8px;
+      cursor: pointer;
     }
 
     .nav-item.active {
@@ -139,6 +144,7 @@
       border-radius: 16px;
       padding: 16px;
       box-shadow: var(--shadow);
+      border: 1px solid var(--border);
     }
 
     .stat-label {
@@ -180,6 +186,7 @@
       color: var(--text);
       font-size: 14px;
       box-shadow: var(--shadow);
+      cursor: pointer;
     }
 
     .action-btn.primary {
@@ -215,7 +222,7 @@
       border-radius: 16px;
       padding: 16px;
       box-shadow: var(--shadow);
-      position: relative;
+      border: 1px solid var(--border);
     }
 
     .deal-header {
@@ -263,16 +270,32 @@
     .material-tag {
       background: rgba(185,28,28,0.1);
       color: var(--primary);
-      padding: 4px 12px;
+      padding: 6px 12px;
       border-radius: 30px;
       font-size: 13px;
       display: flex;
       align-items: center;
       gap: 8px;
+      border: 1px solid rgba(185,28,28,0.2);
     }
 
     .material-tag span {
       font-weight: bold;
+    }
+
+    /* Profit Badge */
+    .profit-badge {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 30px;
+      background: rgba(16,185,129,0.1);
+      color: var(--success);
+      display: inline-block;
+    }
+
+    .loss-badge {
+      background: rgba(239,68,68,0.1);
+      color: var(--danger);
     }
 
     /* Deal Footer */
@@ -311,6 +334,7 @@
       align-items: center;
       justify-content: center;
       font-size: 18px;
+      cursor: pointer;
     }
 
     /* Add Deal Form */
@@ -319,6 +343,8 @@
       border-radius: 20px;
       padding: 20px;
       margin-bottom: 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
     }
 
     .form-title {
@@ -339,6 +365,7 @@
       font-size: 14px;
       color: var(--text-light);
       margin-bottom: 6px;
+      font-weight: 500;
     }
 
     .form-input {
@@ -351,59 +378,131 @@
       font-size: 16px;
     }
 
-    /* Materials Entry */
+    .form-input:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    /* Materials Entry - Fixed Border Issue */
+    .materials-card {
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .materials-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .materials-header h3 {
+      color: var(--primary);
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .add-material-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 30px;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(185,28,28,0.3);
+    }
+
     .material-row {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .material-fields {
       display: flex;
       gap: 8px;
-      margin-bottom: 12px;
-      align-items: center;
-      background: var(--bg);
-      padding: 8px;
-      border-radius: 12px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
     }
 
     .material-name {
       flex: 2;
-      padding: 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--card);
+      min-width: 120px;
     }
 
-    .material-qty, .material-rate {
+    .material-qty {
       flex: 1;
+      min-width: 70px;
+    }
+
+    .material-purchase {
+      flex: 1;
+      min-width: 80px;
+    }
+
+    .material-selling {
+      flex: 1;
+      min-width: 80px;
+    }
+
+    .material-input {
+      width: 100%;
       padding: 10px;
       border: 1px solid var(--border);
       border-radius: 8px;
       background: var(--card);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .material-profit {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px;
+      background: rgba(16,185,129,0.1);
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .profit-positive {
+      color: var(--success);
+      font-weight: bold;
+    }
+
+    .profit-negative {
+      color: var(--danger);
+      font-weight: bold;
     }
 
     .remove-material {
+      background: var(--danger);
+      color: white;
+      border: none;
       width: 36px;
       height: 36px;
       border-radius: 30px;
-      border: none;
-      background: var(--danger);
-      color: white;
       font-size: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-
-    .add-material-btn {
-      width: 100%;
-      padding: 14px;
-      background: rgba(185,28,28,0.1);
-      border: 1px dashed var(--primary);
-      border-radius: 12px;
-      color: var(--primary);
-      font-size: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 16px;
+      cursor: pointer;
+      margin-left: auto;
     }
 
     /* Total Summary */
@@ -412,18 +511,45 @@
       color: white;
       border-radius: 16px;
       padding: 16px;
-      margin-bottom: 16px;
+      margin: 20px 0;
     }
 
     .total-row {
       display: flex;
       justify-content: space-between;
       margin-bottom: 8px;
+      font-size: 14px;
     }
 
     .total-amount {
       font-size: 24px;
       font-weight: bold;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .profit-row {
+      background: rgba(255,255,255,0.2);
+      padding: 12px;
+      border-radius: 12px;
+      margin-top: 12px;
+    }
+
+    /* Payment Section */
+    .payment-section {
+      background: var(--bg);
+      border-radius: 16px;
+      padding: 16px;
+      margin: 16px 0;
+      border: 1px solid var(--border);
+    }
+
+    .payment-title {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 12px;
+      color: var(--primary);
     }
 
     /* Submit Button */
@@ -437,47 +563,8 @@
       font-size: 18px;
       font-weight: bold;
       margin-top: 20px;
-    }
-
-    /* Bulk Payment */
-    .bulk-section {
-      background: var(--card);
-      border-radius: 20px;
-      padding: 20px;
-    }
-
-    .buyer-select {
-      margin-bottom: 16px;
-    }
-
-    .payment-preview {
-      background: var(--bg);
-      border-radius: 12px;
-      padding: 16px;
-      margin: 16px 0;
-    }
-
-    /* Reminders */
-    .reminder-card {
-      background: var(--card);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 12px;
-    }
-
-    .reminder-header {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .copy-btn {
-      background: var(--accent);
-      color: white;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 30px;
-      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(185,28,28,0.3);
     }
 
     /* Toast Notification */
@@ -494,6 +581,7 @@
       display: none;
       z-index: 1000;
       text-align: center;
+      border: 1px solid var(--border);
     }
 
     /* Hide/Show Pages */
@@ -519,6 +607,18 @@
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
+
+    /* Helper Classes */
+    .text-success { color: var(--success); }
+    .text-danger { color: var(--danger); }
+    .text-warning { color: var(--warning); }
+    .text-info { color: var(--info); }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-3 { margin-bottom: 12px; }
+    .mb-4 { margin-bottom: 16px; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mt-4 { margin-top: 16px; }
   </style>
 </head>
 <body>
@@ -554,7 +654,7 @@
           <div class="stat-value" id="totalPendingAmount">₹0</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">પ્રોફિટ</div>
+          <div class="stat-label">કુલ નફો</div>
           <div class="stat-value" id="totalProfit">₹0</div>
         </div>
       </div>
@@ -615,65 +715,95 @@
           <input type="date" class="form-input" id="dealDate">
         </div>
 
-        <!-- Materials Section -->
-        <div class="form-title" style="margin-top: 20px;">
-          <span>🪨 મટીરીયલ્સ</span>
-          <button class="icon-btn" onclick="addMaterial()">+</button>
-        </div>
-
-        <div id="materialsContainer"></div>
-
-        <!-- Total Summary -->
-        <div class="total-summary" id="totalSummary">
-          <div class="total-row">
-            <span>કુલ મટીરીયલ:</span>
-            <span id="totalMaterials">0</span>
+        <!-- Materials Section with Border -->
+        <div class="materials-card">
+          <div class="materials-header">
+            <h3>
+              <span>🪨</span> મટીરીયલ્સ
+            </h3>
+            <button class="add-material-btn" onclick="addMaterial()">+</button>
           </div>
-          <div class="total-row">
-            <span>કુલ Qty:</span>
-            <span id="totalQty">0</span>
+
+          <div id="materialsContainer"></div>
+
+          <!-- Material Total Summary -->
+          <div class="total-summary">
+            <div class="total-row">
+              <span>કુલ મટીરીયલ:</span>
+              <span id="totalMaterials">0</span>
+            </div>
+            <div class="total-row">
+              <span>કુલ જથ્થો:</span>
+              <span id="totalQty">0</span>
+            </div>
+            <div class="total-row">
+              <span>કુલ ખરીદી કિંમત:</span>
+              <span id="totalPurchaseAmount">₹0</span>
+            </div>
+            <div class="total-row">
+              <span>કુલ વેચાણ કિંમત:</span>
+              <span id="totalSellingAmount">₹0</span>
+            </div>
+            <div class="total-amount">
+              <span>કુલ નફો:</span>
+              <span id="totalMaterialProfit">₹0</span>
+            </div>
           </div>
-          <div class="total-row total-amount">
-            <span>કુલ રકમ:</span>
-            <span id="totalAmount">₹0</span>
+        </div>
+
+        <!-- Payment Section -->
+        <div class="payment-section">
+          <div class="payment-title">💰 પેમેન્ટ વિગત</div>
+          
+          <div class="form-group">
+            <label class="form-label">ચૂકવ્યું (RTGS)</label>
+            <input type="number" class="form-input" id="paidRtgs" value="0" oninput="calculateTotals()">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">ચૂકવ્યું (રોકડ)</label>
+            <input type="number" class="form-input" id="paidCash" value="0" oninput="calculateTotals()">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">કુલ ચૂકવ્યું</label>
+            <input type="text" class="form-input" id="totalPaid" readonly value="₹0">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">બાકી રકમ</label>
+            <input type="text" class="form-input" id="pendingAmount" readonly value="₹0" style="color: var(--danger); font-weight: bold;">
           </div>
         </div>
 
-        <!-- Payment -->
-        <div class="form-group">
-          <label class="form-label">ચૂકવ્યું (RTGS)</label>
-          <input type="number" class="form-input" id="paidRtgs" oninput="calculatePending()">
-        </div>
+        <!-- Profit Section -->
+        <div class="payment-section">
+          <div class="payment-title">📊 નફો/ખર્ચ</div>
 
-        <div class="form-group">
-          <label class="form-label">ચૂકવ્યું (કેશ)</label>
-          <input type="number" class="form-input" id="paidCash" oninput="calculatePending()">
-        </div>
+          <div class="form-group">
+            <label class="form-label">વધારાનો ખર્ચ (ભાડા, વગેરે)</label>
+            <input type="number" class="form-input" id="extraExpense" value="0" oninput="calculateTotals()">
+          </div>
 
-        <div class="form-group">
-          <label class="form-label">બાકી રકમ</label>
-          <input type="text" class="form-input" id="pendingAmount" readonly>
-        </div>
+          <div class="form-group">
+            <label class="form-label">નોટ</label>
+            <textarea class="form-input" id="notes" rows="3" placeholder="કોઈ ખાસ નોટ..."></textarea>
+          </div>
 
-        <!-- Profit -->
-        <div class="form-group">
-          <label class="form-label">કમિશન</label>
-          <input type="number" class="form-input" id="commission" oninput="calculateProfit()">
-        </div>
-
-        <div class="form-group">
-          <label class="form-label">ખર્ચ</label>
-          <input type="number" class="form-input" id="expense" oninput="calculateProfit()">
-        </div>
-
-        <div class="form-group">
-          <label class="form-label">નેટ પ્રોફિટ</label>
-          <input type="text" class="form-input" id="netProfit" readonly>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label">નોંધ</label>
-          <textarea class="form-input" id="notes" rows="3"></textarea>
+          <div class="profit-row" style="background: rgba(16,185,129,0.1); padding: 16px; border-radius: 12px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+              <span>મટીરીયલ નફો:</span>
+              <span id="materialProfitOnly" style="font-weight: bold;">₹0</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+              <span>વધારાનો ખર્ચ:</span>
+              <span id="extraExpenseDisplay" style="color: var(--danger);">₹0</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 18px; font-weight: bold; border-top: 1px solid var(--border); padding-top: 8px; margin-top: 8px;">
+              <span>ચોખ્ખો નફો:</span>
+              <span id="netProfit" style="color: var(--success);">₹0</span>
+            </div>
+          </div>
         </div>
 
         <button class="submit-btn" onclick="saveDeal()">💾 ડીલ સેવ કરો</button>
@@ -682,7 +812,7 @@
 
     <!-- Bulk Payment Page -->
     <div id="pageBulk" class="page">
-      <div class="bulk-section">
+      <div class="form-section">
         <div class="form-title">
           <span>💰 બલ્ક પેમેન્ટ</span>
           <button class="icon-btn" onclick="showPage('dashboard')">✕</button>
@@ -705,7 +835,7 @@
           <input type="date" class="form-input" id="bulkDate">
         </div>
 
-        <div id="bulkPreview" class="payment-preview"></div>
+        <div id="bulkPreview" class="payment-section"></div>
 
         <button class="submit-btn" onclick="applyBulkPayment()">✅ પેમેન્ટ લાગુ કરો</button>
       </div>
@@ -713,7 +843,7 @@
 
     <!-- Reminders Page -->
     <div id="pageReminders" class="page">
-      <div class="bulk-section">
+      <div class="form-section">
         <div class="form-title">
           <span>🔔 રીમાઇન્ડર</span>
           <button class="icon-btn" onclick="showPage('dashboard')">✕</button>
@@ -753,9 +883,8 @@
 
   <script>
     // ==================== DATA STORAGE ====================
-    const STORAGE_KEY = 'granite_deals';
+    const STORAGE_KEY = 'granite_deals_v2';
     let deals = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-    let materials = [];
     let editingId = null;
 
     // ==================== UTILITY FUNCTIONS ====================
@@ -770,26 +899,26 @@
       }, 3000);
     }
 
-    function formatDate(date) {
-      const d = new Date(date);
-      return d.toISOString().split('T')[0];
+    function getTodayDate() {
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, '0');
+      const dd = String(today.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
     }
 
-    function getTodayDate() {
-      return new Date().toISOString().split('T')[0];
+    function formatNumber(num) {
+      return num.toFixed(2);
     }
 
     // ==================== PAGE NAVIGATION ====================
     function showPage(pageId) {
-      // Hide all pages
       document.querySelectorAll('.page').forEach(page => {
         page.classList.remove('active');
       });
       
-      // Show selected page
       document.getElementById(`page${pageId.charAt(0).toUpperCase() + pageId.slice(1)}`).classList.add('active');
       
-      // Update bottom nav
       document.querySelectorAll('.nav-item').forEach((item, index) => {
         item.classList.remove('active');
         if ((pageId === 'dashboard' && index === 0) ||
@@ -800,32 +929,43 @@
         }
       });
 
-      // Load page specific data
       if (pageId === 'dashboard') {
         renderDashboard();
+      } else if (pageId === 'add') {
+        resetForm();
       } else if (pageId === 'bulk') {
         loadBuyers();
         document.getElementById('bulkDate').value = getTodayDate();
       } else if (pageId === 'reminders') {
         renderReminders();
-      } else if (pageId === 'add') {
-        resetForm();
-        document.getElementById('dealDate').value = getTodayDate();
       }
     }
 
     // ==================== MATERIALS MANAGEMENT ====================
-    function addMaterial(name = '', qty = '', rate = '') {
+    function addMaterial(name = '', qty = '', purchaseRate = '', sellingRate = '') {
       const container = document.getElementById('materialsContainer');
+      const materialId = 'mat_' + Date.now() + Math.random();
+      
       const materialDiv = document.createElement('div');
       materialDiv.className = 'material-row';
+      materialDiv.id = materialId;
       materialDiv.innerHTML = `
-        <input type="text" class="material-name" placeholder="મટીરીયલ" value="${name}">
-        <input type="number" class="material-qty" placeholder="Qty" value="${qty}" oninput="calculateTotals()">
-        <input type="number" class="material-rate" placeholder="Rate" value="${rate}" oninput="calculateTotals()">
-        <button class="remove-material" onclick="removeMaterial(this)">✕</button>
+        <div class="material-fields">
+          <input type="text" class="material-input material-name" placeholder="મટીરીયલ નામ" value="${name}">
+          <input type="number" class="material-input material-qty" placeholder="જથ્થો" value="${qty}" oninput="calculateTotals()">
+        </div>
+        <div class="material-fields">
+          <input type="number" class="material-input material-purchase" placeholder="ખરીદી ભાવ" value="${purchaseRate}" oninput="calculateTotals()">
+          <input type="number" class="material-input material-selling" placeholder="વેચાણ ભાવ" value="${sellingRate}" oninput="calculateTotals()">
+          <button class="remove-material" onclick="removeMaterial(this)">✕</button>
+        </div>
+        <div class="material-profit" id="profit_${materialId}">
+          <span>નફો પ્રતિ એકમ:</span>
+          <span class="profit-positive">₹0</span>
+        </div>
       `;
       container.appendChild(materialDiv);
+      calculateTotals();
     }
 
     function removeMaterial(btn) {
@@ -838,78 +978,100 @@
     }
 
     function calculateTotals() {
+      let totalMaterials = 0;
       let totalQty = 0;
-      let totalAmount = 0;
-      let materialsCount = 0;
+      let totalPurchase = 0;
+      let totalSelling = 0;
 
-      document.querySelectorAll('.material-row').forEach(row => {
-        const qty = parseFloat(row.querySelector('.material-qty').value) || 0;
-        const rate = parseFloat(row.querySelector('.material-rate').value) || 0;
+      document.querySelectorAll('.material-row').forEach((row, index) => {
+        const name = row.querySelector('.material-name')?.value.trim();
+        const qty = parseFloat(row.querySelector('.material-qty')?.value) || 0;
+        const purchase = parseFloat(row.querySelector('.material-purchase')?.value) || 0;
+        const selling = parseFloat(row.querySelector('.material-selling')?.value) || 0;
+
+        if (name) totalMaterials++;
         totalQty += qty;
-        totalAmount += qty * rate;
-        if (row.querySelector('.material-name').value) materialsCount++;
+        totalPurchase += qty * purchase;
+        totalSelling += qty * selling;
+
+        // Update per-material profit
+        const profitSpan = row.querySelector('.material-profit span:last-child');
+        if (profitSpan) {
+          const perUnitProfit = selling - purchase;
+          profitSpan.textContent = `₹${formatNumber(perUnitProfit)}`;
+          profitSpan.className = perUnitProfit >= 0 ? 'profit-positive' : 'profit-negative';
+        }
       });
 
-      document.getElementById('totalMaterials').textContent = materialsCount;
-      document.getElementById('totalQty').textContent = totalQty;
-      document.getElementById('totalAmount').textContent = `₹${totalAmount.toFixed(2)}`;
+      const materialProfit = totalSelling - totalPurchase;
       
-      calculatePending();
-    }
+      document.getElementById('totalMaterials').textContent = totalMaterials;
+      document.getElementById('totalQty').textContent = totalQty;
+      document.getElementById('totalPurchaseAmount').textContent = `₹${formatNumber(totalPurchase)}`;
+      document.getElementById('totalSellingAmount').textContent = `₹${formatNumber(totalSelling)}`;
+      document.getElementById('totalMaterialProfit').textContent = `₹${formatNumber(materialProfit)}`;
+      document.getElementById('materialProfitOnly').textContent = `₹${formatNumber(materialProfit)}`;
 
-    function calculatePending() {
-      const total = parseFloat(document.getElementById('totalAmount').textContent.replace('₹', '')) || 0;
+      // Calculate payments
       const paidRtgs = parseFloat(document.getElementById('paidRtgs').value) || 0;
       const paidCash = parseFloat(document.getElementById('paidCash').value) || 0;
-      const pending = Math.max(0, total - (paidRtgs + paidCash));
-      document.getElementById('pendingAmount').value = `₹${pending.toFixed(2)}`;
-    }
+      const totalPaid = paidRtgs + paidCash;
+      const pending = Math.max(0, totalSelling - totalPaid);
 
-    function calculateProfit() {
-      const commission = parseFloat(document.getElementById('commission').value) || 0;
-      const expense = parseFloat(document.getElementById('expense').value) || 0;
-      const profit = commission - expense;
-      document.getElementById('netProfit').value = `₹${profit.toFixed(2)}`;
+      document.getElementById('totalPaid').value = `₹${formatNumber(totalPaid)}`;
+      document.getElementById('pendingAmount').value = `₹${formatNumber(pending)}`;
+
+      // Calculate net profit
+      const extraExpense = parseFloat(document.getElementById('extraExpense').value) || 0;
+      const netProfit = materialProfit - extraExpense;
+      
+      document.getElementById('extraExpenseDisplay').textContent = `₹${formatNumber(extraExpense)}`;
+      document.getElementById('netProfit').textContent = `₹${formatNumber(netProfit)}`;
+      document.getElementById('netProfit').className = netProfit >= 0 ? 'text-success' : 'text-danger';
     }
 
     // ==================== DEAL OPERATIONS ====================
     function saveDeal() {
-      // Get basic info
       const buyer = document.getElementById('buyerName').value.trim();
       const bill = document.getElementById('billNumber').value.trim();
       const factory = document.getElementById('factory').value.trim();
-      
+
       if (!buyer || !bill || !factory) {
         showToast('બાયર, બિલ અને ફેક્ટરી જરૂરી છે', 'error');
         return;
       }
 
-      // Get materials
-      const materialsList = [];
+      const materials = [];
+      let totalQty = 0;
+      let totalPurchase = 0;
+      let totalSelling = 0;
+
       document.querySelectorAll('.material-row').forEach(row => {
         const name = row.querySelector('.material-name').value.trim();
         const qty = parseFloat(row.querySelector('.material-qty').value) || 0;
-        const rate = parseFloat(row.querySelector('.material-rate').value) || 0;
-        if (name && qty > 0 && rate > 0) {
-          materialsList.push({ name, qty, rate });
+        const purchase = parseFloat(row.querySelector('.material-purchase').value) || 0;
+        const selling = parseFloat(row.querySelector('.material-selling').value) || 0;
+
+        if (name && qty > 0) {
+          materials.push({ name, qty, purchase, selling });
+          totalQty += qty;
+          totalPurchase += qty * purchase;
+          totalSelling += qty * selling;
         }
       });
 
-      if (materialsList.length === 0) {
+      if (materials.length === 0) {
         showToast('ઓછામાં ઓછું એક મટીરીયલ ઉમેરો', 'error');
         return;
       }
 
-      // Calculate totals
-      const totalAmount = materialsList.reduce((sum, m) => sum + (m.qty * m.rate), 0);
       const paidRtgs = parseFloat(document.getElementById('paidRtgs').value) || 0;
       const paidCash = parseFloat(document.getElementById('paidCash').value) || 0;
       const paidAmount = paidRtgs + paidCash;
-      const pendingAmount = Math.max(0, totalAmount - paidAmount);
-      
-      const commission = parseFloat(document.getElementById('commission').value) || 0;
-      const expense = parseFloat(document.getElementById('expense').value) || 0;
-      const netProfit = commission - expense;
+      const pendingAmount = totalSelling - paidAmount;
+      const extraExpense = parseFloat(document.getElementById('extraExpense').value) || 0;
+      const materialProfit = totalSelling - totalPurchase;
+      const netProfit = materialProfit - extraExpense;
 
       const deal = {
         id: editingId || Date.now(),
@@ -918,15 +1080,16 @@
         factory,
         vehicle: document.getElementById('vehicle').value.trim(),
         date: document.getElementById('dealDate').value,
-        materials: materialsList,
-        totalQty: materialsList.reduce((sum, m) => sum + m.qty, 0),
-        totalAmount,
+        materials,
+        totalQty,
+        totalPurchase,
+        totalSelling,
         paidRtgs,
         paidCash,
         paidAmount,
-        pendingAmount,
-        commission,
-        expense,
+        pendingAmount: Math.max(0, pendingAmount),
+        extraExpense,
+        materialProfit,
         netProfit,
         notes: document.getElementById('notes').value.trim(),
         timestamp: new Date().toISOString()
@@ -935,13 +1098,40 @@
       if (editingId) {
         const index = deals.findIndex(d => d.id === editingId);
         if (index !== -1) deals[index] = deal;
+        showToast('ડીલ અપડેટ થઈ ગઈ!');
       } else {
         deals.unshift(deal);
+        showToast('નવી ડીલ સેવ થઈ ગઈ!');
       }
 
       localStorage.setItem(STORAGE_KEY, JSON.stringify(deals));
-      showToast('ડીલ સેવ થઈ ગઈ!');
       showPage('dashboard');
+    }
+
+    function editDeal(id) {
+      const deal = deals.find(d => d.id === id);
+      if (!deal) return;
+
+      editingId = id;
+      
+      document.getElementById('buyerName').value = deal.buyer;
+      document.getElementById('billNumber').value = deal.bill;
+      document.getElementById('factory').value = deal.factory;
+      document.getElementById('vehicle').value = deal.vehicle || '';
+      document.getElementById('dealDate').value = deal.date || getTodayDate();
+      
+      document.getElementById('materialsContainer').innerHTML = '';
+      deal.materials.forEach(m => {
+        addMaterial(m.name, m.qty, m.purchase, m.selling);
+      });
+      
+      document.getElementById('paidRtgs').value = deal.paidRtgs || 0;
+      document.getElementById('paidCash').value = deal.paidCash || 0;
+      document.getElementById('extraExpense').value = deal.extraExpense || 0;
+      document.getElementById('notes').value = deal.notes || '';
+      
+      calculateTotals();
+      showPage('add');
     }
 
     function deleteDeal(id) {
@@ -953,42 +1143,6 @@
       }
     }
 
-    function editDeal(id) {
-      const deal = deals.find(d => d.id === id);
-      if (!deal) return;
-
-      editingId = id;
-      
-      // Fill basic info
-      document.getElementById('buyerName').value = deal.buyer;
-      document.getElementById('billNumber').value = deal.bill;
-      document.getElementById('factory').value = deal.factory;
-      document.getElementById('vehicle').value = deal.vehicle || '';
-      document.getElementById('dealDate').value = deal.date || getTodayDate();
-      
-      // Clear and add materials
-      document.getElementById('materialsContainer').innerHTML = '';
-      deal.materials.forEach(m => {
-        addMaterial(m.name, m.qty, m.rate);
-      });
-      
-      // Fill payment
-      document.getElementById('paidRtgs').value = deal.paidRtgs || 0;
-      document.getElementById('paidCash').value = deal.paidCash || 0;
-      
-      // Fill profit
-      document.getElementById('commission').value = deal.commission || 0;
-      document.getElementById('expense').value = deal.expense || 0;
-      
-      // Fill notes
-      document.getElementById('notes').value = deal.notes || '';
-      
-      calculateTotals();
-      calculateProfit();
-      
-      showPage('add');
-    }
-
     function resetForm() {
       editingId = null;
       document.getElementById('buyerName').value = '';
@@ -997,35 +1151,28 @@
       document.getElementById('vehicle').value = '';
       document.getElementById('dealDate').value = getTodayDate();
       document.getElementById('materialsContainer').innerHTML = '';
-      addMaterial(); // Add one empty row
-      document.getElementById('paidRtgs').value = '';
-      document.getElementById('paidCash').value = '';
-      document.getElementById('commission').value = '';
-      document.getElementById('expense').value = '';
+      document.getElementById('paidRtgs').value = '0';
+      document.getElementById('paidCash').value = '0';
+      document.getElementById('extraExpense').value = '0';
       document.getElementById('notes').value = '';
-      calculateTotals();
-      calculateProfit();
+      addMaterial(); // Add one empty row
     }
 
-    // ==================== DASHBOARD RENDERING ====================
+    // ==================== DASHBOARD ====================
     function renderDashboard() {
       const dealsList = document.getElementById('dealsList');
-      const totalDeals = deals.length;
-      const pendingDeals = deals.filter(d => d.pendingAmount > 0).length;
-      const totalPending = deals.reduce((sum, d) => sum + d.pendingAmount, 0);
-      const totalProfit = deals.reduce((sum, d) => sum + d.netProfit, 0);
-
-      document.getElementById('totalDealsCount').textContent = totalDeals;
-      document.getElementById('pendingDealsCount').textContent = pendingDeals;
-      document.getElementById('totalPendingAmount').textContent = `₹${totalPending.toFixed(2)}`;
-      document.getElementById('totalProfit').textContent = `₹${totalProfit.toFixed(2)}`;
+      
+      document.getElementById('totalDealsCount').textContent = deals.length;
+      document.getElementById('pendingDealsCount').textContent = deals.filter(d => d.pendingAmount > 0).length;
+      document.getElementById('totalPendingAmount').textContent = `₹${formatNumber(deals.reduce((sum, d) => sum + d.pendingAmount, 0))}`;
+      document.getElementById('totalProfit').textContent = `₹${formatNumber(deals.reduce((sum, d) => sum + d.netProfit, 0))}`;
 
       if (deals.length === 0) {
         dealsList.innerHTML = `
-          <div style="text-align: center; padding: 40px; color: var(--text-light);">
+          <div style="text-align: center; padding: 40px;">
             <span style="font-size: 48px;">📭</span>
-            <p>કોઈ ડીલ નથી</p>
-            <button class="action-btn primary" onclick="showPage('add')" style="margin-top: 20px;">+ નવી ડીલ ઉમેરો</button>
+            <p style="color: var(--text-light); margin: 16px 0;">કોઈ ડીલ નથી</p>
+            <button class="action-btn primary" onclick="showPage('add')">+ નવી ડીલ ઉમેરો</button>
           </div>
         `;
         return;
@@ -1034,6 +1181,7 @@
       dealsList.innerHTML = deals.slice(0, 20).map(deal => {
         const status = deal.pendingAmount > 0 ? 'pending' : 'paid';
         const statusText = deal.pendingAmount > 0 ? 'બાકી' : 'ચૂકવ્યું';
+        const profitClass = deal.netProfit >= 0 ? 'profit-badge' : 'profit-badge loss-badge';
         
         return `
           <div class="deal-card">
@@ -1046,18 +1194,22 @@
             </div>
             
             <div class="materials-container">
-              ${deal.materials.slice(0, 3).map(m => `
+              ${deal.materials.slice(0, 2).map(m => `
                 <span class="material-tag">
-                  ${m.name} <span>${m.qty} × ${m.rate}</span>
+                  ${m.name} <span>${m.qty} × ${m.selling}</span>
                 </span>
               `).join('')}
-              ${deal.materials.length > 3 ? `<span class="material-tag">+${deal.materials.length-3}</span>` : ''}
+              ${deal.materials.length > 2 ? `<span class="material-tag">+${deal.materials.length-2}</span>` : ''}
+            </div>
+            
+            <div style="display: flex; gap: 8px; margin-bottom: 8px;">
+              <span class="${profitClass}">નફો: ₹${formatNumber(deal.netProfit)}</span>
             </div>
             
             <div class="deal-footer">
               <div>
-                <div class="deal-amount">₹${deal.totalAmount.toFixed(2)}</div>
-                <div class="deal-pending">બાકી: ₹${deal.pendingAmount.toFixed(2)}</div>
+                <div class="deal-amount">₹${formatNumber(deal.totalSelling)}</div>
+                <div class="deal-pending">બાકી: ₹${formatNumber(deal.pendingAmount)}</div>
               </div>
               <div class="deal-actions">
                 <button class="icon-btn" onclick="editDeal(${deal.id})">✏️</button>
@@ -1090,17 +1242,15 @@
             <div class="deal-header">
               <div>
                 <div class="deal-buyer">${deal.buyer}</div>
-                <div class="deal-bill">${deal.bill} • ${deal.factory}</div>
+                <div class="deal-bill">${deal.bill}</div>
               </div>
               <span class="deal-status ${deal.pendingAmount > 0 ? 'status-pending' : 'status-paid'}">
                 ${deal.pendingAmount > 0 ? 'બાકી' : 'ચૂકવ્યું'}
               </span>
             </div>
             <div class="deal-footer">
-              <div class="deal-amount">₹${deal.totalAmount.toFixed(2)}</div>
-              <div class="deal-actions">
-                <button class="icon-btn" onclick="editDeal(${deal.id})">✏️</button>
-              </div>
+              <div class="deal-amount">₹${formatNumber(deal.totalSelling)}</div>
+              <button class="icon-btn" onclick="editDeal(${deal.id})">✏️</button>
             </div>
           </div>
         `).join('');
@@ -1116,12 +1266,6 @@
     }
 
     function loadBuyerDeals() {
-      const buyer = document.getElementById('bulkBuyer').value;
-      if (!buyer) return;
-      
-      const buyerDeals = deals.filter(d => d.buyer === buyer && d.pendingAmount > 0)
-        .sort((a, b) => new Date(a.date) - new Date(b.date));
-      
       previewBulkPayment();
     }
 
@@ -1149,17 +1293,17 @@
         ${preview.map(d => `
           <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
             <span>${d.bill} (${d.date})</span>
-            <span style="font-weight: bold;">₹${d.payment.toFixed(2)}</span>
+            <span style="font-weight: bold;">₹${formatNumber(d.payment)}</span>
           </div>
         `).join('')}
         <div style="border-top: 1px solid var(--border); margin-top: 12px; padding-top: 12px;">
           <div style="display: flex; justify-content: space-between;">
             <span>કુલ:</span>
-            <span style="font-weight: bold;">₹${(amount - remaining).toFixed(2)}</span>
+            <span style="font-weight: bold;">₹${formatNumber(amount - remaining)}</span>
           </div>
           ${remaining > 0 ? `
             <div style="color: var(--warning); margin-top: 8px;">
-              વધારાની રકમ: ₹${remaining.toFixed(2)} (બાકી નથી)
+              વધારાની રકમ: ₹${formatNumber(remaining)} (બાકી નથી)
             </div>
           ` : ''}
         </div>
@@ -1223,30 +1367,30 @@
       
       if (list.length === 0) {
         container.innerHTML = `
-          <div style="text-align: center; padding: 40px; color: var(--text-light);">
+          <div style="text-align: center; padding: 40px;">
             <span style="font-size: 48px;">✅</span>
-            <p>કોઈ બાકી નથી</p>
+            <p style="color: var(--text-light);">કોઈ બાકી નથી</p>
           </div>
         `;
         return;
       }
 
       container.innerHTML = list.map(r => `
-        <div class="reminder-card">
-          <div class="reminder-header">
+        <div class="reminder-card" style="background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 12px;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
             <div>
               <div style="font-weight: bold;">${r.buyer}</div>
               <div style="font-size: 13px; color: var(--text-light);">${r.factory}</div>
             </div>
-            <div style="font-weight: bold; color: var(--danger);">₹${r.total.toFixed(2)}</div>
+            <div style="font-weight: bold; color: var(--danger);">₹${formatNumber(r.total)}</div>
           </div>
           <div style="font-size: 13px; margin-bottom: 12px;">
             ${r.deals.slice(0, 3).map(d => `
-              <div>• ${d.bill}: ₹${d.pendingAmount.toFixed(2)}</div>
+              <div>• ${d.bill}: ₹${formatNumber(d.pendingAmount)}</div>
             `).join('')}
             ${r.deals.length > 3 ? `<div>+ ${r.deals.length-3} વધુ</div>` : ''}
           </div>
-          <button class="copy-btn" onclick="copyReminder('${r.buyer}', ${r.total})">
+          <button class="action-btn" style="width: 100%;" onclick="copyReminder('${r.buyer}', ${r.total})">
             📋 WhatsApp મેસેજ કૉપી કરો
           </button>
         </div>
@@ -1254,11 +1398,11 @@
     }
 
     function filterReminders(query) {
-      renderReminders(); // In a real app, you'd filter here
+      renderReminders();
     }
 
     function copyReminder(buyer, amount) {
-      const message = `નમસ્તે ${buyer},\n\nતમારી બાકી રકમ ₹${amount.toFixed(2)} છે. કૃપા કરીને જલ્દી ચૂકવણી કરો.\n\nઆભાર`;
+      const message = `નમસ્તે ${buyer},\n\nતમારી બાકી રકમ ₹${formatNumber(amount)} છે. કૃપા કરીને જલ્દી ચૂકવણી કરો.\n\nઆભાર`;
       navigator.clipboard.writeText(message).then(() => {
         showToast('મેસેજ કૉપી થઈ ગયો!');
       });
