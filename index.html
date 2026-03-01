@@ -1,0 +1,1281 @@
+ <!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+  <title>RBDM - રવિ ડીલ મેનેજર</title>
+  <style>
+    /* Mobile-First Design */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --primary: #b91c1c;
+      --primary-dark: #7f1d1d;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --text: #1f2937;
+      --text-light: #6b7280;
+      --bg: #f9fafb;
+      --card: #ffffff;
+      --border: #e5e7eb;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    body.dark {
+      --primary: #dc2626;
+      --primary-dark: #991b1b;
+      --accent: #fbbf24;
+      --text: #f9fafb;
+      --text-light: #d1d5db;
+      --bg: #111827;
+      --card: #1f2937;
+      --border: #374151;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow);
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header-title {
+      font-size: 20px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mode-toggle {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 30px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 4px;
+      border-top: 1px solid var(--border);
+      z-index: 100;
+    }
+
+    .nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 4px;
+      color: var(--text-light);
+      font-size: 12px;
+      border: none;
+      background: none;
+      border-radius: 8px;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+      background: rgba(185,28,28,0.1);
+    }
+
+    .nav-icon {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    /* Main Content */
+    .main-content {
+      padding: 16px 16px 80px 16px;
+    }
+
+    /* Quick Stats Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-light);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    .stat-value small {
+      font-size: 14px;
+      color: var(--text-light);
+    }
+
+    /* Quick Actions */
+    .quick-actions {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      flex: 1;
+      min-width: 100px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--text);
+      font-size: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .action-btn.primary {
+      background: var(--primary);
+      color: white;
+      border: none;
+    }
+
+    /* Search Bar */
+    .search-container {
+      margin-bottom: 16px;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      background: var(--card);
+      color: var(--text);
+      font-size: 16px;
+    }
+
+    /* Deals List */
+    .deals-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .deal-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .deal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: 12px;
+    }
+
+    .deal-buyer {
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .deal-bill {
+      font-size: 14px;
+      color: var(--text-light);
+    }
+
+    .deal-status {
+      padding: 4px 12px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .status-pending {
+      background: rgba(245,158,11,0.2);
+      color: var(--warning);
+    }
+
+    .status-paid {
+      background: rgba(16,185,129,0.2);
+      color: var(--success);
+    }
+
+    /* Materials Tags */
+    .materials-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .material-tag {
+      background: rgba(185,28,28,0.1);
+      color: var(--primary);
+      padding: 4px 12px;
+      border-radius: 30px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .material-tag span {
+      font-weight: bold;
+    }
+
+    /* Deal Footer */
+    .deal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .deal-amount {
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    .deal-pending {
+      color: var(--danger);
+      font-size: 14px;
+    }
+
+    .deal-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 30px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    /* Add Deal Form */
+    .form-section {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .form-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      color: var(--text-light);
+      margin-bottom: 6px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+    }
+
+    /* Materials Entry */
+    .material-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+      background: var(--bg);
+      padding: 8px;
+      border-radius: 12px;
+    }
+
+    .material-name {
+      flex: 2;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--card);
+    }
+
+    .material-qty, .material-rate {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--card);
+    }
+
+    .remove-material {
+      width: 36px;
+      height: 36px;
+      border-radius: 30px;
+      border: none;
+      background: var(--danger);
+      color: white;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .add-material-btn {
+      width: 100%;
+      padding: 14px;
+      background: rgba(185,28,28,0.1);
+      border: 1px dashed var(--primary);
+      border-radius: 12px;
+      color: var(--primary);
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    /* Total Summary */
+    .total-summary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .total-amount {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    /* Submit Button */
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-size: 18px;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+
+    /* Bulk Payment */
+    .bulk-section {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .buyer-select {
+      margin-bottom: 16px;
+    }
+
+    .payment-preview {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 16px 0;
+    }
+
+    /* Reminders */
+    .reminder-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .reminder-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .copy-btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-size: 14px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 100px;
+      left: 16px;
+      right: 16px;
+      background: var(--card);
+      color: var(--text);
+      padding: 16px;
+      border-radius: 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      display: none;
+      z-index: 1000;
+      text-align: center;
+    }
+
+    /* Hide/Show Pages */
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* Loading Spinner */
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 20px auto;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <div class="header-content">
+      <div class="header-title">
+        <span>🪨</span>
+        RBDM
+      </div>
+      <button class="mode-toggle" onclick="toggleDarkMode()" id="modeBtn">
+        <span>🌙</span> ડાર્ક
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Dashboard Page -->
+    <div id="pageDashboard" class="page active">
+      <!-- Quick Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">કુલ ડીલ્સ</div>
+          <div class="stat-value" id="totalDealsCount">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">બાકી ડીલ્સ</div>
+          <div class="stat-value" id="pendingDealsCount">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">બાકી રકમ</div>
+          <div class="stat-value" id="totalPendingAmount">₹0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">પ્રોફિટ</div>
+          <div class="stat-value" id="totalProfit">₹0</div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="quick-actions">
+        <button class="action-btn primary" onclick="showPage('add')">
+          <span>➕</span> નવી ડીલ
+        </button>
+        <button class="action-btn" onclick="showPage('bulk')">
+          <span>💰</span> બલ્ક પેમેન્ટ
+        </button>
+        <button class="action-btn" onclick="showPage('reminders')">
+          <span>🔔</span> રીમાઇન્ડર
+        </button>
+      </div>
+
+      <!-- Search -->
+      <div class="search-container">
+        <input type="text" class="search-box" placeholder="🔍 શોધો (બાયર, બિલ, ફેક્ટરી...)" oninput="searchDeals(this.value)">
+      </div>
+
+      <!-- Deals List -->
+      <div class="deals-list" id="dealsList"></div>
+    </div>
+
+    <!-- Add Deal Page -->
+    <div id="pageAdd" class="page">
+      <div class="form-section">
+        <div class="form-title">
+          <span>➕ નવી ડીલ</span>
+          <button class="icon-btn" onclick="showPage('dashboard')">✕</button>
+        </div>
+
+        <!-- Basic Info -->
+        <div class="form-group">
+          <label class="form-label">બાયર નામ *</label>
+          <input type="text" class="form-input" id="buyerName" placeholder="દા.ત. રમેશભાઈ">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">બિલ નંબર *</label>
+          <input type="text" class="form-input" id="billNumber" placeholder="B001">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">ફેક્ટરી *</label>
+          <input type="text" class="form-input" id="factory" placeholder="ફેક્ટરી નામ">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">વાહન નંબર</label>
+          <input type="text" class="form-input" id="vehicle" placeholder="GJ-01-XX-1234">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">તારીખ</label>
+          <input type="date" class="form-input" id="dealDate">
+        </div>
+
+        <!-- Materials Section -->
+        <div class="form-title" style="margin-top: 20px;">
+          <span>🪨 મટીરીયલ્સ</span>
+          <button class="icon-btn" onclick="addMaterial()">+</button>
+        </div>
+
+        <div id="materialsContainer"></div>
+
+        <!-- Total Summary -->
+        <div class="total-summary" id="totalSummary">
+          <div class="total-row">
+            <span>કુલ મટીરીયલ:</span>
+            <span id="totalMaterials">0</span>
+          </div>
+          <div class="total-row">
+            <span>કુલ Qty:</span>
+            <span id="totalQty">0</span>
+          </div>
+          <div class="total-row total-amount">
+            <span>કુલ રકમ:</span>
+            <span id="totalAmount">₹0</span>
+          </div>
+        </div>
+
+        <!-- Payment -->
+        <div class="form-group">
+          <label class="form-label">ચૂકવ્યું (RTGS)</label>
+          <input type="number" class="form-input" id="paidRtgs" oninput="calculatePending()">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">ચૂકવ્યું (કેશ)</label>
+          <input type="number" class="form-input" id="paidCash" oninput="calculatePending()">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">બાકી રકમ</label>
+          <input type="text" class="form-input" id="pendingAmount" readonly>
+        </div>
+
+        <!-- Profit -->
+        <div class="form-group">
+          <label class="form-label">કમિશન</label>
+          <input type="number" class="form-input" id="commission" oninput="calculateProfit()">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">ખર્ચ</label>
+          <input type="number" class="form-input" id="expense" oninput="calculateProfit()">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">નેટ પ્રોફિટ</label>
+          <input type="text" class="form-input" id="netProfit" readonly>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">નોંધ</label>
+          <textarea class="form-input" id="notes" rows="3"></textarea>
+        </div>
+
+        <button class="submit-btn" onclick="saveDeal()">💾 ડીલ સેવ કરો</button>
+      </div>
+    </div>
+
+    <!-- Bulk Payment Page -->
+    <div id="pageBulk" class="page">
+      <div class="bulk-section">
+        <div class="form-title">
+          <span>💰 બલ્ક પેમેન્ટ</span>
+          <button class="icon-btn" onclick="showPage('dashboard')">✕</button>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">બાયર પસંદ કરો</label>
+          <select class="form-input" id="bulkBuyer" onchange="loadBuyerDeals()">
+            <option value="">-- પસંદ કરો --</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">પેમેન્ટ રકમ (₹)</label>
+          <input type="number" class="form-input" id="bulkAmount" oninput="previewBulkPayment()">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">પેમેન્ટ તારીખ</label>
+          <input type="date" class="form-input" id="bulkDate">
+        </div>
+
+        <div id="bulkPreview" class="payment-preview"></div>
+
+        <button class="submit-btn" onclick="applyBulkPayment()">✅ પેમેન્ટ લાગુ કરો</button>
+      </div>
+    </div>
+
+    <!-- Reminders Page -->
+    <div id="pageReminders" class="page">
+      <div class="bulk-section">
+        <div class="form-title">
+          <span>🔔 રીમાઇન્ડર</span>
+          <button class="icon-btn" onclick="showPage('dashboard')">✕</button>
+        </div>
+
+        <div class="form-group">
+          <input type="text" class="form-input" placeholder="🔍 બાયર શોધો..." oninput="filterReminders(this.value)">
+        </div>
+
+        <div id="remindersList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <div class="bottom-nav">
+    <button class="nav-item active" onclick="showPage('dashboard')">
+      <span class="nav-icon">🏠</span>
+      <span>હોમ</span>
+    </button>
+    <button class="nav-item" onclick="showPage('add')">
+      <span class="nav-icon">➕</span>
+      <span>ઉમેરો</span>
+    </button>
+    <button class="nav-item" onclick="showPage('bulk')">
+      <span class="nav-icon">💰</span>
+      <span>પેમેન્ટ</span>
+    </button>
+    <button class="nav-item" onclick="showPage('reminders')">
+      <span class="nav-icon">🔔</span>
+      <span>રીમાઇન્ડર</span>
+    </button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ==================== DATA STORAGE ====================
+    const STORAGE_KEY = 'granite_deals';
+    let deals = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    let materials = [];
+    let editingId = null;
+
+    // ==================== UTILITY FUNCTIONS ====================
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toast');
+      toast.style.display = 'block';
+      toast.style.background = type === 'success' ? 'var(--success)' : 'var(--danger)';
+      toast.style.color = 'white';
+      toast.textContent = message;
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 3000);
+    }
+
+    function formatDate(date) {
+      const d = new Date(date);
+      return d.toISOString().split('T')[0];
+    }
+
+    function getTodayDate() {
+      return new Date().toISOString().split('T')[0];
+    }
+
+    // ==================== PAGE NAVIGATION ====================
+    function showPage(pageId) {
+      // Hide all pages
+      document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+      });
+      
+      // Show selected page
+      document.getElementById(`page${pageId.charAt(0).toUpperCase() + pageId.slice(1)}`).classList.add('active');
+      
+      // Update bottom nav
+      document.querySelectorAll('.nav-item').forEach((item, index) => {
+        item.classList.remove('active');
+        if ((pageId === 'dashboard' && index === 0) ||
+            (pageId === 'add' && index === 1) ||
+            (pageId === 'bulk' && index === 2) ||
+            (pageId === 'reminders' && index === 3)) {
+          item.classList.add('active');
+        }
+      });
+
+      // Load page specific data
+      if (pageId === 'dashboard') {
+        renderDashboard();
+      } else if (pageId === 'bulk') {
+        loadBuyers();
+        document.getElementById('bulkDate').value = getTodayDate();
+      } else if (pageId === 'reminders') {
+        renderReminders();
+      } else if (pageId === 'add') {
+        resetForm();
+        document.getElementById('dealDate').value = getTodayDate();
+      }
+    }
+
+    // ==================== MATERIALS MANAGEMENT ====================
+    function addMaterial(name = '', qty = '', rate = '') {
+      const container = document.getElementById('materialsContainer');
+      const materialDiv = document.createElement('div');
+      materialDiv.className = 'material-row';
+      materialDiv.innerHTML = `
+        <input type="text" class="material-name" placeholder="મટીરીયલ" value="${name}">
+        <input type="number" class="material-qty" placeholder="Qty" value="${qty}" oninput="calculateTotals()">
+        <input type="number" class="material-rate" placeholder="Rate" value="${rate}" oninput="calculateTotals()">
+        <button class="remove-material" onclick="removeMaterial(this)">✕</button>
+      `;
+      container.appendChild(materialDiv);
+    }
+
+    function removeMaterial(btn) {
+      if (document.querySelectorAll('.material-row').length > 1) {
+        btn.closest('.material-row').remove();
+        calculateTotals();
+      } else {
+        showToast('ઓછામાં ઓછું એક મટીરીયલ જરૂરી છે', 'error');
+      }
+    }
+
+    function calculateTotals() {
+      let totalQty = 0;
+      let totalAmount = 0;
+      let materialsCount = 0;
+
+      document.querySelectorAll('.material-row').forEach(row => {
+        const qty = parseFloat(row.querySelector('.material-qty').value) || 0;
+        const rate = parseFloat(row.querySelector('.material-rate').value) || 0;
+        totalQty += qty;
+        totalAmount += qty * rate;
+        if (row.querySelector('.material-name').value) materialsCount++;
+      });
+
+      document.getElementById('totalMaterials').textContent = materialsCount;
+      document.getElementById('totalQty').textContent = totalQty;
+      document.getElementById('totalAmount').textContent = `₹${totalAmount.toFixed(2)}`;
+      
+      calculatePending();
+    }
+
+    function calculatePending() {
+      const total = parseFloat(document.getElementById('totalAmount').textContent.replace('₹', '')) || 0;
+      const paidRtgs = parseFloat(document.getElementById('paidRtgs').value) || 0;
+      const paidCash = parseFloat(document.getElementById('paidCash').value) || 0;
+      const pending = Math.max(0, total - (paidRtgs + paidCash));
+      document.getElementById('pendingAmount').value = `₹${pending.toFixed(2)}`;
+    }
+
+    function calculateProfit() {
+      const commission = parseFloat(document.getElementById('commission').value) || 0;
+      const expense = parseFloat(document.getElementById('expense').value) || 0;
+      const profit = commission - expense;
+      document.getElementById('netProfit').value = `₹${profit.toFixed(2)}`;
+    }
+
+    // ==================== DEAL OPERATIONS ====================
+    function saveDeal() {
+      // Get basic info
+      const buyer = document.getElementById('buyerName').value.trim();
+      const bill = document.getElementById('billNumber').value.trim();
+      const factory = document.getElementById('factory').value.trim();
+      
+      if (!buyer || !bill || !factory) {
+        showToast('બાયર, બિલ અને ફેક્ટરી જરૂરી છે', 'error');
+        return;
+      }
+
+      // Get materials
+      const materialsList = [];
+      document.querySelectorAll('.material-row').forEach(row => {
+        const name = row.querySelector('.material-name').value.trim();
+        const qty = parseFloat(row.querySelector('.material-qty').value) || 0;
+        const rate = parseFloat(row.querySelector('.material-rate').value) || 0;
+        if (name && qty > 0 && rate > 0) {
+          materialsList.push({ name, qty, rate });
+        }
+      });
+
+      if (materialsList.length === 0) {
+        showToast('ઓછામાં ઓછું એક મટીરીયલ ઉમેરો', 'error');
+        return;
+      }
+
+      // Calculate totals
+      const totalAmount = materialsList.reduce((sum, m) => sum + (m.qty * m.rate), 0);
+      const paidRtgs = parseFloat(document.getElementById('paidRtgs').value) || 0;
+      const paidCash = parseFloat(document.getElementById('paidCash').value) || 0;
+      const paidAmount = paidRtgs + paidCash;
+      const pendingAmount = Math.max(0, totalAmount - paidAmount);
+      
+      const commission = parseFloat(document.getElementById('commission').value) || 0;
+      const expense = parseFloat(document.getElementById('expense').value) || 0;
+      const netProfit = commission - expense;
+
+      const deal = {
+        id: editingId || Date.now(),
+        buyer,
+        bill,
+        factory,
+        vehicle: document.getElementById('vehicle').value.trim(),
+        date: document.getElementById('dealDate').value,
+        materials: materialsList,
+        totalQty: materialsList.reduce((sum, m) => sum + m.qty, 0),
+        totalAmount,
+        paidRtgs,
+        paidCash,
+        paidAmount,
+        pendingAmount,
+        commission,
+        expense,
+        netProfit,
+        notes: document.getElementById('notes').value.trim(),
+        timestamp: new Date().toISOString()
+      };
+
+      if (editingId) {
+        const index = deals.findIndex(d => d.id === editingId);
+        if (index !== -1) deals[index] = deal;
+      } else {
+        deals.unshift(deal);
+      }
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(deals));
+      showToast('ડીલ સેવ થઈ ગઈ!');
+      showPage('dashboard');
+    }
+
+    function deleteDeal(id) {
+      if (confirm('શું તમે આ ડીલ ડિલીટ કરવા માંગો છો?')) {
+        deals = deals.filter(d => d.id !== id);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(deals));
+        renderDashboard();
+        showToast('ડીલ ડિલીટ થઈ ગઈ');
+      }
+    }
+
+    function editDeal(id) {
+      const deal = deals.find(d => d.id === id);
+      if (!deal) return;
+
+      editingId = id;
+      
+      // Fill basic info
+      document.getElementById('buyerName').value = deal.buyer;
+      document.getElementById('billNumber').value = deal.bill;
+      document.getElementById('factory').value = deal.factory;
+      document.getElementById('vehicle').value = deal.vehicle || '';
+      document.getElementById('dealDate').value = deal.date || getTodayDate();
+      
+      // Clear and add materials
+      document.getElementById('materialsContainer').innerHTML = '';
+      deal.materials.forEach(m => {
+        addMaterial(m.name, m.qty, m.rate);
+      });
+      
+      // Fill payment
+      document.getElementById('paidRtgs').value = deal.paidRtgs || 0;
+      document.getElementById('paidCash').value = deal.paidCash || 0;
+      
+      // Fill profit
+      document.getElementById('commission').value = deal.commission || 0;
+      document.getElementById('expense').value = deal.expense || 0;
+      
+      // Fill notes
+      document.getElementById('notes').value = deal.notes || '';
+      
+      calculateTotals();
+      calculateProfit();
+      
+      showPage('add');
+    }
+
+    function resetForm() {
+      editingId = null;
+      document.getElementById('buyerName').value = '';
+      document.getElementById('billNumber').value = '';
+      document.getElementById('factory').value = '';
+      document.getElementById('vehicle').value = '';
+      document.getElementById('dealDate').value = getTodayDate();
+      document.getElementById('materialsContainer').innerHTML = '';
+      addMaterial(); // Add one empty row
+      document.getElementById('paidRtgs').value = '';
+      document.getElementById('paidCash').value = '';
+      document.getElementById('commission').value = '';
+      document.getElementById('expense').value = '';
+      document.getElementById('notes').value = '';
+      calculateTotals();
+      calculateProfit();
+    }
+
+    // ==================== DASHBOARD RENDERING ====================
+    function renderDashboard() {
+      const dealsList = document.getElementById('dealsList');
+      const totalDeals = deals.length;
+      const pendingDeals = deals.filter(d => d.pendingAmount > 0).length;
+      const totalPending = deals.reduce((sum, d) => sum + d.pendingAmount, 0);
+      const totalProfit = deals.reduce((sum, d) => sum + d.netProfit, 0);
+
+      document.getElementById('totalDealsCount').textContent = totalDeals;
+      document.getElementById('pendingDealsCount').textContent = pendingDeals;
+      document.getElementById('totalPendingAmount').textContent = `₹${totalPending.toFixed(2)}`;
+      document.getElementById('totalProfit').textContent = `₹${totalProfit.toFixed(2)}`;
+
+      if (deals.length === 0) {
+        dealsList.innerHTML = `
+          <div style="text-align: center; padding: 40px; color: var(--text-light);">
+            <span style="font-size: 48px;">📭</span>
+            <p>કોઈ ડીલ નથી</p>
+            <button class="action-btn primary" onclick="showPage('add')" style="margin-top: 20px;">+ નવી ડીલ ઉમેરો</button>
+          </div>
+        `;
+        return;
+      }
+
+      dealsList.innerHTML = deals.slice(0, 20).map(deal => {
+        const status = deal.pendingAmount > 0 ? 'pending' : 'paid';
+        const statusText = deal.pendingAmount > 0 ? 'બાકી' : 'ચૂકવ્યું';
+        
+        return `
+          <div class="deal-card">
+            <div class="deal-header">
+              <div>
+                <div class="deal-buyer">${deal.buyer}</div>
+                <div class="deal-bill">${deal.bill} • ${deal.factory}</div>
+              </div>
+              <span class="deal-status status-${status}">${statusText}</span>
+            </div>
+            
+            <div class="materials-container">
+              ${deal.materials.slice(0, 3).map(m => `
+                <span class="material-tag">
+                  ${m.name} <span>${m.qty} × ${m.rate}</span>
+                </span>
+              `).join('')}
+              ${deal.materials.length > 3 ? `<span class="material-tag">+${deal.materials.length-3}</span>` : ''}
+            </div>
+            
+            <div class="deal-footer">
+              <div>
+                <div class="deal-amount">₹${deal.totalAmount.toFixed(2)}</div>
+                <div class="deal-pending">બાકી: ₹${deal.pendingAmount.toFixed(2)}</div>
+              </div>
+              <div class="deal-actions">
+                <button class="icon-btn" onclick="editDeal(${deal.id})">✏️</button>
+                <button class="icon-btn" onclick="deleteDeal(${deal.id})">🗑️</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function searchDeals(query) {
+      if (!query.trim()) {
+        renderDashboard();
+        return;
+      }
+
+      const filtered = deals.filter(deal => 
+        deal.buyer.toLowerCase().includes(query.toLowerCase()) ||
+        deal.bill.toLowerCase().includes(query.toLowerCase()) ||
+        deal.factory.toLowerCase().includes(query.toLowerCase())
+      );
+
+      const dealsList = document.getElementById('dealsList');
+      if (filtered.length === 0) {
+        dealsList.innerHTML = '<p style="text-align: center; padding: 20px;">કોઈ પરિણામ મળ્યું નથી</p>';
+      } else {
+        dealsList.innerHTML = filtered.slice(0, 20).map(deal => `
+          <div class="deal-card">
+            <div class="deal-header">
+              <div>
+                <div class="deal-buyer">${deal.buyer}</div>
+                <div class="deal-bill">${deal.bill} • ${deal.factory}</div>
+              </div>
+              <span class="deal-status ${deal.pendingAmount > 0 ? 'status-pending' : 'status-paid'}">
+                ${deal.pendingAmount > 0 ? 'બાકી' : 'ચૂકવ્યું'}
+              </span>
+            </div>
+            <div class="deal-footer">
+              <div class="deal-amount">₹${deal.totalAmount.toFixed(2)}</div>
+              <div class="deal-actions">
+                <button class="icon-btn" onclick="editDeal(${deal.id})">✏️</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    // ==================== BULK PAYMENT ====================
+    function loadBuyers() {
+      const buyers = [...new Set(deals.filter(d => d.pendingAmount > 0).map(d => d.buyer))];
+      const select = document.getElementById('bulkBuyer');
+      select.innerHTML = '<option value="">-- પસંદ કરો --</option>' + 
+        buyers.map(b => `<option value="${b}">${b}</option>`).join('');
+    }
+
+    function loadBuyerDeals() {
+      const buyer = document.getElementById('bulkBuyer').value;
+      if (!buyer) return;
+      
+      const buyerDeals = deals.filter(d => d.buyer === buyer && d.pendingAmount > 0)
+        .sort((a, b) => new Date(a.date) - new Date(b.date));
+      
+      previewBulkPayment();
+    }
+
+    function previewBulkPayment() {
+      const buyer = document.getElementById('bulkBuyer').value;
+      const amount = parseFloat(document.getElementById('bulkAmount').value) || 0;
+      
+      if (!buyer || amount <= 0) {
+        document.getElementById('bulkPreview').innerHTML = '';
+        return;
+      }
+
+      const buyerDeals = deals.filter(d => d.buyer === buyer && d.pendingAmount > 0)
+        .sort((a, b) => new Date(a.date) - new Date(b.date));
+
+      let remaining = amount;
+      const preview = buyerDeals.map(deal => {
+        const payment = Math.min(deal.pendingAmount, remaining);
+        remaining -= payment;
+        return { ...deal, payment };
+      }).filter(d => d.payment > 0);
+
+      document.getElementById('bulkPreview').innerHTML = `
+        <h4 style="margin-bottom: 12px;">પેમેન્ટ પ્રીવ્યૂ</h4>
+        ${preview.map(d => `
+          <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+            <span>${d.bill} (${d.date})</span>
+            <span style="font-weight: bold;">₹${d.payment.toFixed(2)}</span>
+          </div>
+        `).join('')}
+        <div style="border-top: 1px solid var(--border); margin-top: 12px; padding-top: 12px;">
+          <div style="display: flex; justify-content: space-between;">
+            <span>કુલ:</span>
+            <span style="font-weight: bold;">₹${(amount - remaining).toFixed(2)}</span>
+          </div>
+          ${remaining > 0 ? `
+            <div style="color: var(--warning); margin-top: 8px;">
+              વધારાની રકમ: ₹${remaining.toFixed(2)} (બાકી નથી)
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function applyBulkPayment() {
+      const buyer = document.getElementById('bulkBuyer').value;
+      const amount = parseFloat(document.getElementById('bulkAmount').value) || 0;
+      const date = document.getElementById('bulkDate').value;
+
+      if (!buyer || amount <= 0) {
+        showToast('બાયર અને રકમ પસંદ કરો', 'error');
+        return;
+      }
+
+      let remaining = amount;
+      const updatedDeals = deals.map(deal => {
+        if (deal.buyer === buyer && deal.pendingAmount > 0 && remaining > 0) {
+          const payment = Math.min(deal.pendingAmount, remaining);
+          remaining -= payment;
+          return {
+            ...deal,
+            paidAmount: deal.paidAmount + payment,
+            pendingAmount: deal.pendingAmount - payment,
+            notes: deal.notes + `\nબલ્ક પેમેન્ટ ${date}: ₹${payment}`
+          };
+        }
+        return deal;
+      });
+
+      deals = updatedDeals;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(deals));
+      
+      showToast('પેમેન્ટ સફળ!');
+      showPage('dashboard');
+    }
+
+    // ==================== REMINDERS ====================
+    function renderReminders() {
+      const pendingDeals = deals.filter(d => d.pendingAmount > 0);
+      const reminders = {};
+
+      pendingDeals.forEach(deal => {
+        const key = `${deal.buyer}_${deal.factory}`;
+        if (!reminders[key]) {
+          reminders[key] = {
+            buyer: deal.buyer,
+            factory: deal.factory,
+            total: 0,
+            deals: []
+          };
+        }
+        reminders[key].total += deal.pendingAmount;
+        reminders[key].deals.push(deal);
+      });
+
+      const list = Object.values(reminders).sort((a, b) => b.total - a.total);
+      
+      const container = document.getElementById('remindersList');
+      
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div style="text-align: center; padding: 40px; color: var(--text-light);">
+            <span style="font-size: 48px;">✅</span>
+            <p>કોઈ બાકી નથી</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map(r => `
+        <div class="reminder-card">
+          <div class="reminder-header">
+            <div>
+              <div style="font-weight: bold;">${r.buyer}</div>
+              <div style="font-size: 13px; color: var(--text-light);">${r.factory}</div>
+            </div>
+            <div style="font-weight: bold; color: var(--danger);">₹${r.total.toFixed(2)}</div>
+          </div>
+          <div style="font-size: 13px; margin-bottom: 12px;">
+            ${r.deals.slice(0, 3).map(d => `
+              <div>• ${d.bill}: ₹${d.pendingAmount.toFixed(2)}</div>
+            `).join('')}
+            ${r.deals.length > 3 ? `<div>+ ${r.deals.length-3} વધુ</div>` : ''}
+          </div>
+          <button class="copy-btn" onclick="copyReminder('${r.buyer}', ${r.total})">
+            📋 WhatsApp મેસેજ કૉપી કરો
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function filterReminders(query) {
+      renderReminders(); // In a real app, you'd filter here
+    }
+
+    function copyReminder(buyer, amount) {
+      const message = `નમસ્તે ${buyer},\n\nતમારી બાકી રકમ ₹${amount.toFixed(2)} છે. કૃપા કરીને જલ્દી ચૂકવણી કરો.\n\nઆભાર`;
+      navigator.clipboard.writeText(message).then(() => {
+        showToast('મેસેજ કૉપી થઈ ગયો!');
+      });
+    }
+
+    // ==================== DARK MODE ====================
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark');
+      const btn = document.getElementById('modeBtn');
+      btn.innerHTML = document.body.classList.contains('dark') ? '☀️ લાઇટ' : '🌙 ડાર્ક';
+    }
+
+    // ==================== INITIALIZATION ====================
+    document.getElementById('dealDate').value = getTodayDate();
+    document.getElementById('bulkDate').value = getTodayDate();
+    addMaterial(); // Add initial material row
+    renderDashboard();
+  </script>
+</body>
+</html>
